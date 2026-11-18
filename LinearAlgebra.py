@@ -5677,7 +5677,7 @@ class LinearAlgebra():
 
 		   steps: steps of the animation
 
-		    lenght: length of the axis of the canonical reference
+		   lenght: length of the axis of the canonical reference
 
 		   stop: frames at the end of animation
 
