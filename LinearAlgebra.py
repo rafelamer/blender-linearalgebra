@@ -8127,7 +8127,7 @@ class LinearAlgebra():
 	#
 	# Con i cilindre el·liptic
 	#
-	def con_cilindre_elliptic(self,a2=1,b2=1,c2=1,x0=5,a=8,b=5,zmax=15):
+	def con_cilindre_elliptic(self,a2=1,b2=1,c2=1,x0=5,a=8,b=5,zmax=15,cmax=15):
 		"""
 		Draws a cone with vertex at (0,0,0) and equation x^2/a2 + y^2/b2 - z^2/c2 == 0,
 		an elliptic cylinder and their intersection
@@ -8138,7 +8138,9 @@ class LinearAlgebra():
 
 			a, b: semiaxis of this ellipse
 
-			zmax: maximum value of the z coordinate
+			zmax: maximum value of the z coordinate for the cone
+
+			cmax: maximum value of the z coordinate for the cylinder
 		"""
 		a2, b2, c2 = abs(a2), abs(b2), abs(c2)
 		if a2*b2*c2 == 0:
@@ -8149,8 +8151,8 @@ class LinearAlgebra():
 			y = b*math.sin(t)
 			z = math.sqrt(c2*(x**2/a2 + y**2/b2))
 			return (x,y,z)
-		self.cone(a2=a2,b2=b2,c2=c2,principal=False,canonica=True,color="GrayPale",thickness=0.0001,name="Con",xmax=xmax,cmax=xmax+5,opacity=1.0)
-		self.elliptic_cylinder(o=[x0,0,0],a2=a**2,b2=b**2,principal=False,canonica=False,zmax=2*(zmax+3),thickness=0.01,name="Cilindre")
+		self.cone(a2=a2,b2=b2,c2=c2,principal=False,canonica=True,color="GrayPale",thickness=0.0001,name="Con",xmax=xmax,cmax=zmax,opacity=1.0)
+		self.elliptic_cylinder(o=[x0,0,0],a2=a**2,b2=b**2,principal=False,canonica=False,zmax=cmax,thickness=0.01,name="Cilindre")
 		self.curve(F,tmin=0,tmax=2*math.pi,steps=512,thickness=0.05,color="Black",symmetry='XY',name="Corba intersecció")
 	#
 	# Segment esfèric
